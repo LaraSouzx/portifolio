@@ -11,7 +11,9 @@ import {
   Lightbulb,
   Rocket,
   ClipboardCheck,
+  Smartphone,
 } from 'lucide-react';
+import avatarProfile from './assets/avatar profile.png';
 
 const Navbar = () => (
   <nav className='fixed top-0 w-full z-50 px-6 lg:px-10 py-4 flex justify-between items-center backdrop-blur-md border-b border-white/10 bg-black/70'>
@@ -19,14 +21,14 @@ const Navbar = () => (
       <span className='text-neon-pink'>&lt;</span> Lara.dev <span className='text-neon-pink'>/&gt;</span>
     </div>
 
-    <div className='hidden md:flex gap-8 text-[11px] uppercase tracking-[0.22em] font-light'>
+    <div className='hidden md:flex gap-8 text-xs uppercase tracking-[0.22em] font-light'>
       <a className='hover:text-neon-pink transition-colors' href='#about'>Sobre</a>
       <a className='hover:text-neon-pink transition-colors' href='#projects'>Projetos</a>
       <a className='hover:text-neon-pink transition-colors' href='#services'>Serviços</a>
       <a className='hover:text-neon-pink transition-colors' href='#contact'>Contato</a>
     </div>
 
-    <a className='px-3 py-1.5 border border-neon-green text-neon-green text-[10px] tracking-wider font-semibold hover:bg-neon-green hover:text-black transition-all duration-300' href='#contact'>
+    <a className='px-3 py-1.5 border border-neon-green text-neon-green text-xs tracking-wider font-semibold hover:bg-neon-green hover:text-black transition-all duration-300' href='#contact'>
       LET'S TALK
     </a>
   </nav>
@@ -105,39 +107,42 @@ const Hero = () => {
 const About = () => (
   <section className='py-20 px-6 max-w-6xl mx-auto' id='about'>
     <div className='grid md:grid-cols-2 gap-12 items-center'>
-      <motion.div
-        whileInView={{ opacity: 1, x: 0 }}
-        initial={{ opacity: 0, x: -50 }}
-        className='relative group flex justify-center'
-      >
-        <div className='w-full max-w-[360px] aspect-square bg-white/5 rounded-2xl overflow-hidden border border-neon-pink/80 group-hover:border-neon-purple transition-colors p-2'>
-          <img src='/screen.png' alt='Profile' className='w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity rounded-xl' />
-        </div>
-        <div className='absolute -bottom-8 -right-2 w-32 h-32 bg-neon-pink/20 rounded-full blur-3xl -z-10'></div>
-      </motion.div>
+      <div className='relative flex justify-center isolate'>
+        <div className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-neon-pink/20 rounded-full blur-[100px] z-0'></div>
+        <motion.div
+          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, x: -50 }}
+          viewport={{ once: true }}
+          className='relative group w-full flex justify-center z-10'
+        >
+          <div className='w-full max-w-[360px] aspect-square bg-transparent rounded-2xl overflow-hidden'>
+            <img src={avatarProfile} alt='Profile' className='w-full h-full object-cover rounded-xl' />
+          </div>
+        </motion.div>
+      </div>
 
       <motion.div whileInView={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: 50 }}>
-        <h2 className='text-3xl font-bold mb-6 tracking-tight'>
+        <h2 className='text-4xl font-bold mb-8 tracking-tight'>
           <span className='text-neon-pink'>01.</span> Sobre Mim
         </h2>
 
-        <p className='text-gray-400 leading-relaxed mb-4 text-sm'>
-          Desenvolvedora Front-end apaixonada por transformar linhas de código em interfaces que proporcionam experiências digitais excepcionais. Com foco em creative coding, busco unir a estética visual e a performance técnica.
+        <p className='text-gray-400 leading-relaxed mb-6 text-lg'>
+          Desenvolvedora Front-end com foco em <strong>criação de aplicativos mobile</strong> e desenvolvimento de interfaces web modernas utilizando React, React Native e TypeScript.
         </p>
 
-        <p className='text-gray-400 leading-relaxed mb-7 text-sm'>
-          Minha missão é construir produtos digitais modernos, escaláveis e centrados no usuário, utilizando as tecnologias mais recentes do ecossistema JavaScript.
+        <p className='text-gray-400 leading-relaxed mb-10 text-lg'>
+          Minha especialidade é transformar ideias em produtos digitais funcionais e intuitivos, unindo design estratégico e tecnologia de ponta para entregar a melhor experiência ao usuário.
         </p>
 
         <div className='grid grid-cols-2 gap-4'>
-          <div className='p-4 glass-card rounded-lg'>
-            <h3 className='text-neon-green font-bold text-2xl'>3+</h3>
-            <p className='text-[10px] text-gray-500 uppercase tracking-widest'>Anos de Exp.</p>
+          <div className='p-6 glass-card rounded-lg flex flex-col items-start'>
+            <h3 className='text-neon-green font-bold text-3xl mb-1'>2+</h3>
+            <p className='text-sm font-bold text-gray-400 uppercase tracking-widest'>Anos de Exp.</p>
           </div>
 
-          <div className='p-4 glass-card rounded-lg'>
-            <h3 className='text-neon-purple font-bold text-2xl'>50+</h3>
-            <p className='text-[10px] text-gray-500 uppercase tracking-widest'>Horas treinando</p>
+          <div className='p-6 glass-card rounded-lg flex flex-col items-start'>
+            <h3 className='text-neon-purple font-bold text-3xl mb-1 leading-none'>Especialista</h3>
+            <p className='text-sm font-bold text-gray-400 uppercase tracking-widest'>Mobile</p>
           </div>
         </div>
       </motion.div>
@@ -148,19 +153,19 @@ const About = () => (
 const Projects = () => {
   const projects = [
     {
-      title: 'CyberUI Dashboard',
-      tech: ['Next.js', 'Firebase'],
-      desc: 'Interface futurista para gerenciamento de dados em tempo real com gráficos interativos.',
+      title: 'Moodly – Diário Emocional',
+      tech: ['React', 'Firebase', 'Bootstrap'],
+      desc: 'Aplicação web para registro de sentimentos com emojis e calendário interativo.',
     },
     {
-      title: 'Neon Store',
-      tech: ['Next.js', 'Stripe'],
-      desc: 'Plataforma e-commerce de alta performance com checkout otimizado e animações fluidas.',
+      title: 'Fazenda Inteligente',
+      tech: ['React Native', 'MQTT', 'Node.js'],
+      desc: 'Sistema IoT mobile para monitoramento e controle de irrigação agrícola.',
     },
     {
-      title: 'Visionary Canvas',
-      tech: ['Three.js', 'GSAP'],
-      desc: 'Experiência imersiva em 3D rodando diretamente no navegador com performance de alto nível.',
+      title: 'Sabedoria Divina',
+      tech: ['React Native', 'TypeScript', 'Expo'],
+      desc: 'Colaboração em app bíblico com IA e automações de fluxo de clientes.',
     },
   ];
 
@@ -175,13 +180,13 @@ const Projects = () => {
               <div className='absolute inset-0 bg-gradient-to-br from-neon-pink/15 via-white/10 to-neon-green/20 opacity-80' />
             </div>
 
-            <div className='p-4'>
-              <h3 className='text-lg font-semibold mb-2'>{p.title}</h3>
-              <p className='text-gray-400 text-xs mb-4 min-h-[48px]'>{p.desc}</p>
+            <div className='p-6'>
+              <h3 className='text-xl font-bold mb-3 text-white'>{p.title}</h3>
+              <p className='text-gray-400 text-sm leading-relaxed mb-6 min-h-[48px]'>{p.desc}</p>
 
               <div className='flex gap-2 flex-wrap mb-3'>
                 {p.tech.map((t) => (
-                  <span key={t} className='text-[9px] px-2 py-1 border border-white/20 rounded-full'>
+                  <span key={t} className='text-xs px-2 py-1 border border-white/20 rounded-full'>
                     {t}
                   </span>
                 ))}
@@ -201,22 +206,30 @@ const Projects = () => {
 
 const Services = () => (
   <section id='services' className='py-20 px-6 max-w-6xl mx-auto'>
-    <h2 className='text-center text-4xl font-bold mb-2'>&lt; O que eu faço? /&gt;</h2>
-    <p className='text-center text-gray-500 text-xs mb-10'>Soluções digitais com foco em performance e estética</p>
+    <h2 className='text-center text-4xl font-bold mb-4 tracking-tight'>&lt; O que eu faço? /&gt;</h2>
+    <p className='text-center text-gray-500 text-sm mb-12 uppercase tracking-widest'>Soluções digitais com foco em performance e estética</p>
 
-    <div className='grid md:grid-cols-2 gap-6'>
+    <div className='grid md:grid-cols-3 gap-6'>
       <div className='glass-card rounded-lg p-8'>
         <Monitor className='text-neon-pink mb-4' size={22} />
-        <h3 className='text-2xl font-semibold mb-3'>Criação de Websites Modernos</h3>
-        <p className='text-gray-400 text-sm'>
+        <h3 className='text-xl font-bold mb-4'>Criação de Websites Modernos</h3>
+        <p className='text-gray-400 text-base leading-relaxed'>
           Desenvolvimento de sites responsivos, rápidos e otimizados para SEO utilizando as melhores práticas atuais.
         </p>
       </div>
 
       <div className='glass-card rounded-lg p-8'>
+        <Smartphone className='text-neon-purple mb-4' size={22} />
+        <h3 className='text-xl font-bold mb-4'>Desenvolvimento Mobile</h3>
+        <p className='text-gray-400 text-base leading-relaxed'>
+          Criação de aplicativos nativos de alta performance para Android e iOS com React Native e as melhores tecnologias.
+        </p>
+      </div>
+
+      <div className='glass-card rounded-lg p-8'>
         <Braces className='text-neon-green mb-4' size={22} />
-        <h3 className='text-2xl font-semibold mb-3'>Interfaces UI em React</h3>
-        <p className='text-gray-400 text-sm'>
+        <h3 className='text-xl font-bold mb-4'>Interfaces UI em React</h3>
+        <p className='text-gray-400 text-base leading-relaxed'>
           Componentização inteligente e interfaces dinâmicas que encantam o usuário final.
         </p>
       </div>
@@ -225,15 +238,15 @@ const Services = () => (
 );
 
 const TechStack = () => {
-  const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Figma', 'Node.js', 'Git', 'VS Code'];
+  const stack = ['Java', 'JavaScript', 'React', 'React Native', 'SQL', 'HTML/CSS', 'Git', 'VS Code'];
 
   return (
     <section className='py-12 px-6 max-w-6xl mx-auto'>
-      <p className='text-center text-[10px] uppercase tracking-[0.35em] text-gray-500 mb-8'>Tech Stack & Tools</p>
+      <p className='text-center text-sm uppercase tracking-[0.35em] text-gray-500 mb-8'>Tech Stack & Tools</p>
 
       <div className='flex flex-wrap items-center justify-center gap-3'>
         {stack.map((item) => (
-          <span key={item} className='px-4 py-2 rounded-full border border-white/30 text-xs'>
+          <span key={item} className='px-4 py-2 rounded-full border border-white/30 text-sm'>
             {item}
           </span>
         ))}
@@ -260,12 +273,12 @@ const Workflow = () => {
 
           return (
             <div key={step.title} className='text-center'>
-              <div className='w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-4 text-xs font-semibold'>
+              <div className='w-14 h-14 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-4 text-sm font-bold'>
                 {String(index + 1).padStart(2, '0')}
               </div>
-              <Icon className='mx-auto mb-3 text-white/80' size={18} />
-              <h3 className='font-semibold mb-2'>{step.title}</h3>
-              <p className='text-xs text-gray-500'>{step.desc}</p>
+              <Icon className='mx-auto mb-3 text-white/80' size={22} />
+              <h3 className='text-xl font-bold mb-2'>{step.title}</h3>
+              <p className='text-sm text-gray-500'>{step.desc}</p>
             </div>
           );
         })}
@@ -283,15 +296,15 @@ const Contact = () => (
         </h2>
         <p className='text-gray-400 mb-8 text-sm'>Estou disponível para novos projetos e colaborações freelance.</p>
 
-        <a href='mailto:contato@lara.dev' className='inline-flex items-center gap-2 text-sm mb-5 hover:text-neon-green transition-colors'>
-          <Mail size={16} /> contato@lara.dev
+        <a href='mailto:larasouzadev@gmail.com' className='inline-flex items-center gap-2 text-sm mb-5 hover:text-neon-green transition-colors'>
+          <Mail size={16} /> larasouzadev@gmail.com
         </a>
 
         <div className='flex gap-3'>
-          <a href='#' className='w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:text-neon-pink'>
+          <a href='https://github.com/LaraSouzx' target='_blank' rel='noopener noreferrer' className='w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:text-neon-pink'>
             <Github size={15} />
           </a>
-          <a href='#' className='w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:text-neon-pink'>
+          <a href='https://www.linkedin.com/in/lara-souza-montenegro' target='_blank' rel='noopener noreferrer' className='w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:text-neon-pink'>
             <Linkedin size={15} />
           </a>
           <a href='#' className='w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:text-neon-pink'>
@@ -313,7 +326,7 @@ const Contact = () => (
 );
 
 const Footer = () => (
-  <footer className='py-10 text-center text-[10px] tracking-[0.2em] text-gray-600 uppercase'>
+  <footer className='py-10 text-center text-sm tracking-[0.2em] text-gray-600 uppercase'>
     © 2024 Lara.dev | Crafted with &lt;/&gt; and code
   </footer>
 );
